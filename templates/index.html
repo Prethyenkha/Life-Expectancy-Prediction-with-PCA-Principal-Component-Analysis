@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Expectancy Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Life Expectancy Predictor</h1>
+        <form action="/predict" method="POST">
+            <label>Female Life Expectancy:</label>
+            <input type="number" step="0.01" name="female" required>
+
+            <label>Both Sex Life Expectancy:</label>
+            <input type="number" step="0.01" name="both" required>
+
+            <label>Male Life Expectancy:</label>
+            <input type="number" step="0.01" name="male" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
